@@ -18,10 +18,17 @@
         "bundle_path": "webapp/dist/main.js"
     },
     "settings_schema": {
-        "settings": [{
-            "key": "CustomAttributes",
-            "type": "custom",
-            "display_name": "Custom Attributes:"
-        }]
+        "settings": [
+            {
+                "key": "CustomAttributes",
+                "type": "custom",
+                "display_name": "Custom Attributes:"
+            },
+            {
+                "key": "MentionGroups",
+                "type": "custom",
+                "display_name": "Mention Groups:"
+            }
+        ]
     }
 }

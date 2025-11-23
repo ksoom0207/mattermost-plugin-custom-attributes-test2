@@ -19,6 +19,7 @@ import (
 // copy appropriate for your types.
 type configuration struct {
 	CustomAttributes []CustomAttribute
+	MentionGroups    []MentionGroup
 }
 
 type CustomAttribute struct {
@@ -26,6 +27,14 @@ type CustomAttribute struct {
 	UserIDs  []string
 	TeamIDs  []string
 	GroupIDs []string
+}
+
+type MentionGroup struct {
+	GroupName   string   `json:"group_name"`
+	DisplayName string   `json:"display_name"`
+	UserIDs     []string `json:"user_ids"`
+	CreatedBy   string   `json:"created_by"`
+	CreatedAt   int64    `json:"created_at"`
 }
 
 // Clone shallow copies the configuration. Your implementation may require a deep copy if
@@ -48,6 +57,20 @@ func (c *configuration) Clone() *configuration {
 		copy(caClone.GroupIDs, ca.GroupIDs)
 
 		clone.CustomAttributes[i1] = caClone
+	}
+
+	clone.MentionGroups = make([]MentionGroup, len(c.MentionGroups))
+	for i, mg := range c.MentionGroups {
+		mgClone := MentionGroup{}
+		mgClone.GroupName = mg.GroupName
+		mgClone.DisplayName = mg.DisplayName
+		mgClone.CreatedBy = mg.CreatedBy
+		mgClone.CreatedAt = mg.CreatedAt
+
+		mgClone.UserIDs = make([]string, len(mg.UserIDs))
+		copy(mgClone.UserIDs, mg.UserIDs)
+
+		clone.MentionGroups[i] = mgClone
 	}
 
 	return &clone
